@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode toggle (.dark on <html>) in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Pathway design system
+ * v1.5.0 premium redesign: deep ink-navy (#0B1026) chrome, warm ivory
+ * (#FAF7F2) background, vivid violet (#6D28D9) primary (white text passes
+ * WCAG AA), amber (#F59E0B) sparing accent. Flat surfaces, warm borders.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
+  --color-ink-900: #0b1026;
+  --color-ink-800: #141b3d;
+  --color-ivory-50: #faf7f2;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #faf7f2;
+    color: #171321;
+  }
+
+  .dark body {
+    background-color: #020617;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #6d28d9;
+    color: #ffffff;
+  }
+
+  /* Crisp, visible keyboard focus in both themes */
+  *:focus-visible {
+    outline: 2px solid #7c3aed;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .dark *:focus-visible {
+    outline-color: #a78bfa;
+  }
+}
+
+/*
+ * Shared component classes (plain CSS, no @apply, so the build never
+ * depends on Tailwind's @apply support). Screens may combine these with
+ * Tailwind utilities for layout.
+ */
+@layer components {
+  .card {
+    border: 1px solid #e8e1d5;
+    border-radius: 0.875rem;
+    background-color: #fffdf9;
+    box-shadow: 0 1px 3px rgb(23 19 33 / 0.05);
+  }
+
+  .dark .card {
+    border-color: #1e293b;
+    background-color: #0f172a;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    background-color: #6d28d9;
+    box-shadow: 0 2px 8px rgb(109 40 217 / 0.28);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: #ffffff;
+    white-space: nowrap;
+    transition: background-color 150ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #5b21b6;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .dark .btn-primary {
+    background-color: #7c3aed;
+  }
+
+  .dark .btn-primary:hover:not(:disabled) {
+    background-color: #6d28d9;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #d8cfc0;
+    border-radius: 0.625rem;
+    background-color: #fffdf9;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: #1e293b;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: #c4b5fd;
+    background-color: #f5f3ff;
+  }
+
+  .dark .btn-secondary {
+    border-color: #334155;
+    background-color: #0f172a;
+    color: #e2e8f0;
+  }
+
+  .dark .btn-secondary:hover:not(:disabled) {
+    border-color: #5b21b6;
+    background-color: #2e1065;
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6d28d9;
+    white-space: nowrap;
+  }
+
+  .btn-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dark .btn-link {
+    color: #a78bfa;
+  }
+
+  .input-field {
+    width: 100%;
+    border: 1px solid #d8cfc0;
+    border-radius: 0.625rem;
+    background-color: #fffdf9;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #0f172a;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .input-field::placeholder {
+    color: #94a3b8;
+  }
+
+  .input-field:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgb(124 58 237 / 0.20);
+    outline: none;
+  }
+
+  .dark .input-field {
+    border-color: #334155;
+    background-color: #020617;
+    color: #ffffff;
+  }
+
+  .dark .input-field:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgb(167 139 250 / 0.28);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .dark .field-label {
+    color: #cbd5e1;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid #fde68a;
+    border-radius: 9999px;
+    background-color: #fffbeb;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #92400e;
+  }
+
+  .dark .eyebrow {
+    border-color: #4c1d95;
+    background-color: #2e1065;
+    color: #c4b5fd;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid #e0d7c8;
+    border-radius: 9999px;
+    background-color: #fffdf9;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #334155;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  button.chip:hover {
+    border-color: #c4b5fd;
+    background-color: #f5f3ff;
+  }
+
+  .chip-selected {
+    border-color: #6d28d9;
+    background-color: #6d28d9;
+    color: #ffffff;
+  }
+
+  button.chip-selected:hover {
+    background-color: #5b21b6;
+  }
+
+  .dark .chip {
+    border-color: #1e293b;
+    background-color: #020617;
+    color: #cbd5e1;
+  }
+
+  .dark button.chip:hover {
+    border-color: #5b21b6;
+    background-color: #2e1065;
+  }
+
+  .dark .chip-selected {
+    border-color: #7c3aed;
+    background-color: #7c3aed;
+    color: #ffffff;
+  }
+
+  .icon-badge {
+    display: flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    background-color: #ede9fe;
+    color: #6d28d9;
+  }
+
+  .dark .icon-badge {
+    background-color: #2e1065;
+    color: #a78bfa;
+  }
+}
+
+/* Smooth audio wave animation strictly for active voice recording */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-voice-wave {
+  animation: voiceWave 0.9s ease-in-out infinite;
+}
+
+.animate-orb-breathe {
+  animation: orbBreathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-voice-wave,
+  .animate-orb-breathe {
+    animation: none;
+  }
+}
+
+/*
+ * Mock-interview voice room animations.
+ * The interviewer is an abstract illustrated presence (never a photo):
+ * gentle breathing and blinking when idle, a moving mouth plus speaking
+ * bars while talking, a soft ring pulse while speaking/listening, and
+ * thinking dots while the next question is prepared.
+ */
+@keyframes interviewBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+@keyframes interviewBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes interviewMouth {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  35% {
+    transform: scaleY(1.15);
+  }
+  65% {
+    transform: scaleY(0.7);
+  }
+}
+
+@keyframes interviewBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes interviewDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes interviewRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.07);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+}
+
+@keyframes interviewCaptionIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.interview-avatar-breathe {
+  animation: interviewBreathe 4.2s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+.interview-eye {
+  animation: interviewBlink 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.interview-mouth {
+  animation: interviewMouth 0.55s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.interview-speaking-bar {
+  animation: interviewBar 0.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.interview-thinking-dot {
+  animation: interviewDot 1.2s ease-in-out infinite;
+}
+
+.interview-ring-pulse {
+  animation: interviewRingPulse 1.9s ease-out infinite;
+}
+
+.interview-caption-fade {
+  animation: interviewCaptionIn 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-avatar-breathe,
+  .interview-eye,
+  .interview-mouth,
+  .interview-speaking-bar,
+  .interview-thinking-dot,
+  .interview-ring-pulse,
+  .interview-caption-fade {
+    animation: none;
+  }
+}
+
+/* ---- v1.5.0 design polish: skeleton, banners, empty states, motion ---- */
+@layer components {
+  .card { transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+  .card-hover:hover { transform: translateY(-2px); border-color: #c4b5fd; box-shadow: 0 10px 28px rgb(76 29 149 / 0.12); }
+  .dark .card-hover:hover { border-color: #5b21b6; box-shadow: none; }
+  .btn-primary:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: translateY(1px); }
+  .btn-secondary:disabled { opacity: 0.55; cursor: not-allowed; }
+  .skeleton {
+    border-radius: 0.75rem;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.4s ease-in-out infinite;
+  }
+  .dark .skeleton { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; }
+  .empty-state {
+    border: 1px dashed #d8cfc0; border-radius: 0.875rem; padding: 1.25rem;
+    text-align: center; font-size: 0.875rem; color: #64748b; background: rgb(255 255 255 / 0.6);
+  }
+  .dark .empty-state { border-color: #334155; color: #94a3b8; background: rgb(15 23 42 / 0.6); }
+  .error-banner {
+    border: 1px solid #fde68a; border-radius: 0.75rem; background: #fffbeb;
+    padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; color: #92400e;
+  }
+  .dark .error-banner { border-color: #78350f; background: rgb(69 26 3 / 0.5); color: #fcd34d; }
+  .success-banner {
+    border: 1px solid #a7f3d0; border-radius: 0.625rem; background: #ecfdf5;
+    padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; color: #065f46;
+  }
+  .dark .success-banner { border-color: #064e3b; background: rgb(2 44 34 / 0.6); color: #6ee7b7; }
+  .progress-track { display: block; height: 0.625rem; overflow: hidden; border-radius: 9999px; background: #e2e8f0; }
+  .dark .progress-track { background: #1e293b; }
+  .progress-fill {
+    display: block; height: 100%; border-radius: 9999px;
+    background: #6d28d9;
+    transition: width 500ms ease;
+  }
+}
+@keyframes skeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-up { animation: fadeUp 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .animate-fade-up { animation: none; }
+  .card, .progress-fill { transition: none; }
+  .card-hover:hover { transform: none; }
+}
